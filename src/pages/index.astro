@@ -1,0 +1,22 @@
+---
+// 1. FRONTMATTER: JavaScript/TypeScript que roda só no BUILD (Node)
+const nome = "Rony";
+var tecnologias = ["Java", "Kotlin", "PostgreSQL", "Spring", "Novvo"]
+
+console.log("Rodei");
+
+---
+
+<!-- 2. TEMPLATE: HTML com expressões entre {chaves}, parecido com JSX -->
+<h1>Olá, {nome}</h1>
+
+<ul>
+	{tecnologias.map(tech => (<li> {tech} </li>))}	
+</ul>
+
+
+
+<style>
+  /* 3. (opcional) CSS que vale só para este arquivo */
+  h1 { color: purple; }
+</style>
