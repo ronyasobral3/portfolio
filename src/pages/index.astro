@@ -1,22 +1,19 @@
 ---
-// 1. FRONTMATTER: JavaScript/TypeScript que roda só no BUILD (Node)
-const nome = "Rony";
-var tecnologias = ["Java", "Kotlin", "PostgreSQL", "Spring", "Novvo"]
 
-console.log("Rodei");
+import Saudacao from "../components/Saudacao.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const tecnologias = ["Java", "Kotlin", "PostgreSQL", "Spring", "Novvo"]
 
 ---
 
-<!-- 2. TEMPLATE: HTML com expressões entre {chaves}, parecido com JSX -->
-<h1>Olá, {nome}</h1>
+<BaseLayout titulo="Início">
+	<h1>Olá</h1>
+ <Saudacao nome="Rony" cargo="backend" />
+	<ul>
+		{tecnologias.map(tech => (<li> {tech} </li>))}	
+	</ul>
+</BaseLayout>
 
-<ul>
-	{tecnologias.map(tech => (<li> {tech} </li>))}	
-</ul>
 
 
-
-<style>
-  /* 3. (opcional) CSS que vale só para este arquivo */
-  h1 { color: purple; }
-</style>
