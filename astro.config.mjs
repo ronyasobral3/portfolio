@@ -5,6 +5,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://seu-dominio.com',
+    site: 'https://portfolio-mu-blond-11.vercel.app',
     integrations: [sitemap()]
 });
