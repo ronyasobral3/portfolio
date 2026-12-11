@@ -2,7 +2,7 @@
 title: "Meu primeiro projeto"
 description: "Um resumo de uma linha."
 stack: ["Java", "Postgresql"]
-repo: ""
+repo: "https://github.com/ronyasobral3"
 featured: true
 order: 1
 ---
