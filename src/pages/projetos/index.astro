@@ -1,4 +1,5 @@
 ---
+import ProjetoItem from "../../components/ProjetoItem.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getProjetos } from "../../lib/utils";
 
@@ -12,12 +13,7 @@ const projetos = await getProjetos();
 	<h1>Olá, Projeto</h1>
 
 	<ul>
-	{projetos.map((projeto) => (
-		<li>
-		<a href={`/projetos/${projeto.id}`}>{projeto.data.title}</a>
-		<p>{projeto.data.description}</p>
-		</li>
-	))}
+		{projetos.map((projeto) => <ProjetoItem projeto={projeto}/> )}
 	</ul>
 
 </BaseLayout>
