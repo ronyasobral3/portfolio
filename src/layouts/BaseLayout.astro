@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+
+const links = [{nome: "Inicio", url: "/"}, {nome: "Blog", url: "/blog"}];
+---
+
+<html lang="pt-BR" data-theme="onedark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <script is:inline>
+      {
+        try {
+          const salvo = localStorage.getItem('theme');
+          if (salvo === "dracula" || salvo === "onedark") {
+            document.documentElement.dataset.theme = salvo;
+          }
+        } catch {
+          // sem localStorage (privacidade): o tema troca, só não fica salvo.
+        }
+        
+      }
+    </script>
+  </head>
+  <body>
+    <Header links={links}/>
+    <slot />
+    <Footer/>
+  </body>
+</html>
