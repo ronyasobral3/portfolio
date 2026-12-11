@@ -5,16 +5,21 @@ import Header from '../components/Header.astro';
 
 interface Props {
   titulo: string;
+  descricao: string;
 }
-const { titulo } = Astro.props;
 
-const links = [{nome: "Inicio", url: "/"}, {nome: "Blog", url: "/blog"}];
+const { titulo, descricao } = Astro.props;
+
+const links = [{nome: "Inicio", url: "/"}, {nome: "Blog", url: "/blog"}, {nome: "Projetos", url: "/projetos"}];
 ---
 
 <html lang="pt-BR" data-theme="onedark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
     <title>{titulo}</title>
     <script is:inline>
       {

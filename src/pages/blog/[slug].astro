@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getPosts } from '../../lib/utils';
 
@@ -19,9 +19,12 @@ const { Content } = await render(post);
 <BaseLayout titulo={post.data.title}>
   <h1>{post.data.title}</h1>
   <p>{formatDate(post.data.pubDate)}</p>
-  {post.data.tags.map(item => (
-    <p>{item}</p>
-  ))}
-  <a href="/blog">Voltar para o blog</a>
+
+  <ul>
+    {post.data.tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+
   <Content />
+
+    <a href="/blog">Voltar para o blog</a>
 </BaseLayout>
