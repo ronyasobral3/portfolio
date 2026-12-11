@@ -1,0 +1,10 @@
+---
+interface Props {
+    nome: string;
+    cargo?: string;
+}
+
+const { nome, cargo = "dev" } = Astro.props;
+---
+
+<p>{nome} é {cargo}</p>

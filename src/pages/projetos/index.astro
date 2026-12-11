@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getProjetos } from "../../lib/utils";
+
+const projetos = await getProjetos();
+
+---
+
+<BaseLayout titulo="Projetos" descricao="">
+
+
+	<h1>Olá, Projeto</h1>
+
+	<ul>
+	{projetos.map((projeto) => (
+		<li>
+		<a href={`/projetos/${projeto.id}`}>{projeto.data.title}</a>
+		<p>{projeto.data.description}</p>
+		</li>
+	))}
+	</ul>
+
+</BaseLayout>
+
