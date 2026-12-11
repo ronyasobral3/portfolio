@@ -10,6 +10,6 @@ export async function getPosts() {
 }
 
 export async function getProjetos() {
-  const projetos = await getCollection('projetos', ({ data }) => import.meta.env.DEV || data.featured)
+  const projetos = await getCollection('projetos')
   return projetos.sort((a, b) => b.data.order - a.data.order);
 }
