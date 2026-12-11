@@ -1,18 +1,32 @@
 ---
 
+import ProjetoItem from "../components/ProjetoItem.astro";
 import Saudacao from "../components/Saudacao.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getProjetos } from "../lib/utils";
 
 const tecnologias = ["Java", "Kotlin", "PostgreSQL", "Spring"]
-
+const projetos = await getProjetos();
+const projetosDestaques = projetos.filter(({data}) => data.featured)
 ---
 
-<BaseLayout titulo="Início", descricao="Pagina inicial do portfólio">
+<BaseLayout titulo="Início" descricao="Página inicial do portfólio">
 	<h1>Olá</h1>
  <Saudacao nome="Rony" cargo="backend" />
 	<ul>
 		{tecnologias.map(tech => (<li> {tech} </li>))}	
 	</ul>
+
+	{projetosDestaques.length > 0 && (
+	<section>
+		<h2>Projetos em destaque</h2>
+		<ul>
+		{projetosDestaques.map((projeto) => <ProjetoItem projeto={projeto} /> )}
+		</ul>
+		<a href="/projetos">Ver todos os projetos →</a>
+	</section>
+	)}
+
 </BaseLayout>
 
 
