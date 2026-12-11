@@ -10,7 +10,11 @@ interface Props {
 
 const { titulo, descricao } = Astro.props;
 
-const links = [{nome: "Inicio", url: "/"}, {nome: "Blog", url: "/blog"}, {nome: "Projetos", url: "/projetos"}];
+const links: {nome: string, url: string, cor: 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6'}[]= [
+    {nome: "Início",    url: "/",         cor: "a5"}, 
+    {nome: "Projetos",  url: "/projetos", cor: "a3"},
+    {nome: "Blog",      url: "/blog",     cor: "a2"}
+  ]; 
 ---
 
 <html lang="pt-BR" data-theme="onedark">
@@ -20,6 +24,12 @@ const links = [{nome: "Inicio", url: "/"}, {nome: "Blog", url: "/blog"}, {nome: 
     <meta name="description" content={descricao} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
     <title>{titulo}</title>
     <script is:inline>
       {
@@ -36,8 +46,10 @@ const links = [{nome: "Inicio", url: "/"}, {nome: "Blog", url: "/blog"}, {nome: 
     </script>
   </head>
   <body>
-    <Header links={links}/>
-    <slot />
+    <Header links={links} />
+    <main class="container">
+      <slot />
+    </main>
     <Footer/>
   </body>
 </html>
