@@ -21,7 +21,7 @@ const projetos = defineCollection({
     title: z.string(),
     description: z.string(),
     stack: z.array(z.string()).default([]),
-    repo: z.url().optional().default("https://github.com/ronyasobral3"),
+    repo: z.url().optional(),
     featured: z.boolean().default(false),
     order: z.number()
   }),
