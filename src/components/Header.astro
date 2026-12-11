@@ -1,0 +1,90 @@
+---
+interface Props {
+    links: {
+        nome: string; 
+        url: string;
+    }[]
+}
+
+
+const { links } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (url: string) => url === "/" ? path === "/" : path === url || path.startsWith(url + "/");
+---
+
+<nav>
+    <ul>
+        {links.map( link => (
+            <li><a href={link.url} aria-current={isActive(link.url) ? "page" : undefined}>{link.nome}</a></li>        
+        ))}
+    </ul>
+
+    <button type="button" data-theme-toggle>Teste</button>
+</nav>
+
+
+<style>
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 0 24px;
+  }
+  button {
+    font: inherit;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--fg);
+  }
+  ul {
+    display: flex;      
+    gap: 24px;
+    list-style: none; 
+    margin: 0;
+    padding: 0;    
+  }
+  a {
+    display: block;
+    padding: 18px 0;  
+    color: var(--muted);
+    text-decoration: none;
+  }
+  a[aria-current="page"] {
+    color: var(--fg);
+    font-weight: bold;
+  }
+</style>
+
+<script>
+  const botao = document.querySelector('[data-theme-toggle]');
+  const nomes: Record<string, string> = { dracula: 'Dracula', onedark: 'One Dark' };
+
+  botao?.addEventListener('click', () => {        
+    const atual = document.documentElement.dataset.theme;
+    const proximo = atual === 'dracula' ? 'onedark' : 'dracula';
+    document.documentElement.dataset.theme = proximo;
+
+    try {
+      localStorage.setItem('theme', proximo);
+    } catch {
+      // sem localStorage (privacidade): mantém o tema padrão.
+    }
+
+    atualizarTexto();
+  });            
+
+  function atualizarTexto() {
+    const atual = document.documentElement.dataset.theme ?? 'dracula';
+    if (botao) botao.textContent = nomes[atual];
+  }
+
+  atualizarTexto();
+</script>
