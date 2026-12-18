@@ -1,10 +1,11 @@
 ---
-title: "Meu primeiro projeto"
+title: "Meu primeiro projeto "
 description: "Um resumo de uma linha."
-stack: ["Java", "Postgresql"]
+stack: ["Java", "PostgreSQL"]
 repo: "https://github.com/ronyasobral3"
 featured: true
 order: 1
+year: 2026
 ---
 
 ## Uma seção
