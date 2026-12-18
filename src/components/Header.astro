@@ -1,9 +1,11 @@
 ---
+import type { Cor } from '../lib/tipos';
+
 interface Props {
     links: {
         nome: string; 
         url: string;
-        cor: 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6';
+        cor: Cor;
     }[]
 }
 
@@ -18,7 +20,7 @@ const isActive = (url: string) => url === "/" ? path === "/" : path === url || p
 
       <span class="mono"><span class="c-a1">~/</span>rony-sobral</span>
 
-      <ul class="abas">
+      <ul class="lista-limpa abas">
         {links.map( link => (
             <li><a href={link.url} aria-current={isActive(link.url) ? "page" : undefined}> 
             <span class={ "c-"+link.cor }>#</span>
@@ -27,7 +29,7 @@ const isActive = (url: string) => url === "/" ? path === "/" : path === url || p
         ))}
     </ul>
 
-    <button type="button" data-theme-toggle class="theme-toggle">Tema</button>
+    <button type="button" data-theme-toggle class="theme-toggle"><span data-nome-tema>Tema</span></button>
   </div>
 
 
@@ -41,6 +43,7 @@ const isActive = (url: string) => url === "/" ? path === "/" : path === url || p
     border-bottom: 1px solid var(--line);
   }
   .theme-toggle {
+    min-width: 100px;
     font: inherit;
     color: var(--muted);
     background: transparent;
@@ -63,10 +66,7 @@ const isActive = (url: string) => url === "/" ? path === "/" : path === url || p
   .abas {
   display: flex;
   flex-wrap: wrap;
-  list-style: none;
   gap: 0;
-  margin: 0;
-  padding: 0;
 }
 .abas a {
   display: flex;
@@ -114,7 +114,9 @@ const isActive = (url: string) => url === "/" ? path === "/" : path === url || p
 
   function atualizarTexto() {
     const atual = document.documentElement.dataset.theme ?? 'dracula';
-    if (botao) botao.textContent = nomes[atual];
+    document.querySelectorAll('[data-nome-tema]').forEach((el) => {
+      el.textContent = nomes[atual];
+    });
   }
 
   atualizarTexto();
