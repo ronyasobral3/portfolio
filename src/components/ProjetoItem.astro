@@ -8,6 +8,67 @@ const { projeto } = Astro.props;
 ---
 
 <li>
-  <h3><a href={`/projetos/${projeto.id}`}>{projeto.data.title}</a></h3>
-  <p>{projeto.data.description}</p>
+  <a class="linha" href={`/projetos/${projeto.id}`}>
+    <span class="year">{projeto.data.year ?? ''}</span>
+    <span class="principal">
+      <span class="titulo">{projeto.data.title}</span>
+      <span class="descricao">{projeto.data.description}</span>
+    </span>
+    <span class="stack">
+      <span class="c-a4">stack</span>: {projeto.data.stack.map((tech, indice) => (
+        <>{indice > 0 && ', '}<span class="c-a6">{tech.toLowerCase()}</span></>
+      ))}
+      
+    </span>
+    <span class="seta" aria-hidden="true">↗</span>
+  </a>
 </li>
+
+<style>
+  .linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .linha:hover .titulo {
+  text-decoration: underline;
+  }
+
+.principal {
+  flex: 1 1 420px;     /* cresce e ocupa o espaço do meio */
+  min-width: 0;
+}
+.year {
+  width: 48px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--comment);
+}
+.titulo {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.15;
+}
+.descricao {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.stack {
+  flex: 0 1 300px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.seta {
+  color: var(--a1);
+}
+
+</style>

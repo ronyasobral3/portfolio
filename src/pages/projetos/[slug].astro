@@ -18,18 +18,20 @@ const { Content } = await render(projeto);
 ---
 
 <BaseLayout titulo={projeto.data.title} descricao={projeto.data.description}>
-    <a href="/projetos">Voltar para os projetos</a>
+  <a href="/projetos">Voltar para os projetos</a>
   
-    <h1>{projeto.data.title}</h1>
-<ul>
-  {projeto.data.stack.map((tech) => <li>{tech}</li>)}
-</ul>
+  <h1 class="titulo-pagina">{projeto.data.title}</h1>
+  <ul>
+    {projeto.data.stack.map((tech) => <li>{tech}</li>)}
+  </ul>
 
 
-{projeto.data.repo && (
-  <a href={projeto.data.repo}>Ver repositório</a>
-)}
+  {projeto.data.repo && (
+    <a href={projeto.data.repo}>Ver repositório</a>
+  )}
 
+  <article class="prose">
+    <Content />
+  </article>
 
-  <Content />
 </BaseLayout>

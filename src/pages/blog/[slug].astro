@@ -17,14 +17,44 @@ const { Content } = await render(post);
 ---
 
 <BaseLayout titulo={post.data.title} descricao={post.data.description}>
-  <h1>{post.data.title}</h1>
-  <p>{formatDate(post.data.pubDate)}</p>
 
-  <ul>
-    {post.data.tags.map((tag) => <li>{tag}</li>)}
+  <div class="container">
+
+    
+  <div><a class="mono c-a2 link" href="/blog">blog</a><span class="comment"> / {post.id}</span></div>
+
+  <ul class="tag">
+    {post.data.tags.map((tag) => 
+      <li class="c-a5">#{tag}</li>
+    )}
   </ul>
+  <h1 class="titulo-pagina">{post.data.title}</h1>
+  <p class="muted">{post.data.description}</p>
+  <p class="mono muted">{formatDate(post.data.pubDate)}</p>
 
-  <Content />
 
-    <a href="/blog">Voltar para o blog</a>
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  </div>
+
 </BaseLayout>
+
+<style>
+  .link {
+    text-decoration: none;
+  }
+
+.container {
+  padding-top: 56px
+}
+
+.tag {
+  display: flex; 
+  list-style: none; 
+  gap: 6px; 
+  padding-left: 0;
+}
+</style>
