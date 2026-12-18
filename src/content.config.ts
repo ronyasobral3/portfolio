@@ -23,7 +23,8 @@ const projetos = defineCollection({
     stack: z.array(z.string()).default([]),
     repo: z.url().optional(),
     featured: z.boolean().default(false),
-    order: z.number()
+    order: z.number(),
+    year: z.number().optional(),
   }),
 });
 
