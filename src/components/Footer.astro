@@ -7,13 +7,13 @@ const date = new Date().getFullYear();
 <footer>
 
 <div class="container mono">
-   <div style="">
+   <div>
       <span>
          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-  <circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="8" r="2" />
-  <path d="M6 7v10M18 10c0 4-6 4-11.5 7.5" />
-</svg>
-         main</span>
+            <circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="8" r="2" />
+            <path d="M6 7v10M18 10c0 4-6 4-11.5 7.5" />
+         </svg> main
+      </span>
       <span>© {date} Rony</span>
    </div>
    <div>
@@ -48,7 +48,8 @@ const date = new Date().getFullYear();
       color: var(--on-a1);
    }
 
-   footer div + div {
-      display: flex; gap: 12px;
+   .container div {
+      display: flex; 
+      gap: 12px;
    }
 </style>
