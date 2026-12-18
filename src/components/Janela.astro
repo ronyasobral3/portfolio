@@ -1,0 +1,44 @@
+---
+
+interface Props {
+    titulo: string
+}
+
+const {titulo} = Astro.props;
+---
+<div class="janela">
+  <div class="barra">
+    <span class="c-a6">{'{ }'}</span>
+    <span>{titulo}</span>
+  </div>
+  <div class="corpo">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .janela {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .barra {
+    display: flex;
+    gap: 8px;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .corpo {
+    padding: 18px 22px;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+  .corpo :global(pre) {
+    margin: 0;
+    font-family: inherit;
+  }
+</style>
