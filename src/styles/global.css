@@ -46,7 +46,7 @@ a {
     --a5: #ffb86c;
     --a6: #f1fa8c;
     --on-a1: #21222c;
-    --comment: #8a96cc;
+    --comment: #8a96cc ; 
 }
 [data-theme="onedark"] { 
     color-scheme: dark;
@@ -65,6 +65,20 @@ a {
     --comment: #8d95a3;
 }
 
+[data-theme="dracula"] .astro-code span { color: var(--shiki-dracula); }
+[data-theme="onedark"] .astro-code span { color: var(--shiki-onedark); }
+
+.astro-code {
+  background-color: var(--surface) !important;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -73,4 +87,124 @@ a {
 
 @media (max-width: 640px) {
   .container { padding: 0 20px; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--line);
+}
+
+.btn-primario {
+  background-color: var(--a1);
+  color: var(--on-a1);
+  border: none;
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.avatar {
+  vertical-align: middle;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--a1);
+}
+
+.prose {
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2 {
+  margin-top: 2.2em;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.prose h2::before {
+  content: '## ';
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--comment);
+}
+
+.prose h3 {
+  margin-top: 1.8em;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.prose h3::before {
+  content: '### ';
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--comment);
+}
+
+.prose a {
+  color: var(--a1);
+  text-underline-offset: 3px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 26px;
+}
+
+.prose li + li {
+  margin-top: 0.3em;
+}
+
+.prose li::marker {
+  color: var(--a1); 
+}
+
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;        
+  color: var(--a2);
+  background: var(--surface);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.prose blockquote {
+  margin-left: 0;        
+  margin-right: 0;
+  padding: 16px 22px;
+  border-left: 3px solid var(--a5);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.lista-limpa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.titulo-pagina {
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 1.04;
+  margin: 18px 0 0;
 }
