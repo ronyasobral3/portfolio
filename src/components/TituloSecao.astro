@@ -1,0 +1,45 @@
+---
+import type { Cor } from '../lib/tipos';
+
+interface Props {
+  num: string;
+  titulo: string;
+  cor?: Cor;
+}
+
+const { num, titulo, cor = 'a3' } = Astro.props;
+---
+
+<div class="titulo-secao">
+  <h2><span class={`num c-${cor}`}>{num}</span>{titulo}</h2>
+  <div class="lado"><slot /></div>
+</div>
+
+<style>
+  .titulo-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0;
+    font-size: 40px;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    margin-right: 16px;
+    vertical-align: middle;
+  }
+  .lado {
+    display: flex;
+    gap: 24px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

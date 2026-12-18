@@ -1,33 +1,152 @@
 ---
 
+import Janela from "../components/Janela.astro";
+import PostItem from "../components/PostItem.astro";
 import ProjetoItem from "../components/ProjetoItem.astro";
-import Saudacao from "../components/Saudacao.astro";
+import TituloSecao from "../components/TituloSecao.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getProjetos } from "../lib/utils";
+import { getPosts, getProjetos } from "../lib/utils";
 
 const tecnologias = ["Java", "Kotlin", "PostgreSQL", "Spring"]
 const projetos = await getProjetos();
-const projetosDestaques = projetos.filter(({data}) => data.featured)
+const projetosDestaques = projetos.filter(({data}) => data.featured);
+
+const posts = await getPosts();
+const postDestaques = posts.slice(0, 3);
+
 ---
 
 <BaseLayout titulo="Início" descricao="Página inicial do portfólio">
-	<h1>Olá</h1>
- <Saudacao nome="Rony" cargo="backend" />
-	<ul>
-		{tecnologias.map(tech => (<li> {tech} </li>))}	
-	</ul>
 
-	{projetosDestaques.length > 0 && (
-	<section>
-		<h2>Projetos em destaque</h2>
-		<ul>
-		{projetosDestaques.map((projeto) => <ProjetoItem projeto={projeto} /> )}
-		</ul>
-		<a href="/projetos">Ver todos os projetos →</a>
+	<div class="hero container">
+		<div class="hero-texto">
+
+			<div class="saudacao">
+				<img src="/perfil.jpg" alt="Foto de Rony Sobral" class="avatar">
+				<div class="d-grid">
+					<span class="comment">// olá, eu sou Rony</span>
+					<span><span class="c-a3">●</span> disponível para novos projetos</span>
+				</div>
+			</div>
+
+			<h1>
+				Desenvolvedor <span class="c-a2">full stack</span> que <span class="c-a1">escreve</span> sobre o que constrói.
+			</h1>
+
+			<p class="muted">
+				Crio aplicações web de ponta a ponta, da modelagem do banco à interface. Aqui ficam meus projetos e as anotações do que aprendo no caminho.
+			</p>
+
+			<div class="acoes">
+				<a href="/projetos" class="btn btn-primario">Ver Projetos</a>
+				<a href="/blog" class="btn btn-secundario">Ler o blog</a>
+			</div>
+
+		</div>
+		<div class="hero-card">
+		<Janela titulo="sobre-mim.ts">
+<pre><span class="c-a2">const</span> dev = {'{'}
+  nome: <span class="c-a6">"Rony Alves Sobral"</span>,
+  foco: <span class="c-a6">"backend"</span>,
+  stack: [{tecnologias.map((tech, i) => (
+    <>{i > 0 && ', '}<span class="c-a6">"{tech}"</span></>
+  ))}],
+  local: <span class="c-a6">"São Paulo - SP, BR"</span>,
+  disponivel: <span class="c-a1">true</span>,
+{'}'};</pre>
+		</Janela>
+		</div>
+
+	</div>
+
+	<section id="faixa" class="faixa">
+		<div class="container">
+			<ul class="stack">
+				<li class="comment mono">// stack</li>
+				{tecnologias.map(tech => (<li class="mono"> {tech} </li>))}	
+			</ul>
+		</div>
 	</section>
-	)}
+
+	<section id="projetos" class="container secao">
+	<TituloSecao num="01" titulo="Projetos" cor="a3">
+		<a class="comment" href="https://github.com/ronyasobral3">github.com/ronyasobral3 →</a>
+	</TituloSecao>
+
+		{projetosDestaques.length > 0 && (
+			<ul class="lista-limpa">
+				{projetosDestaques.map((projeto) => <ProjetoItem projeto={projeto} />)}
+			</ul>
+		)}
+	</section>
+
+	<section id="blog" class="container secao">
+		<TituloSecao num="02" titulo="Blog" cor="a2">
+			<a class="comment" href="/rss.xml">rss</a>
+			<a class="comment" href="/blog">todos os posts →</a>
+		</TituloSecao>
+
+		{postDestaques.length > 0 && (
+			<ul class="lista-limpa">
+				{postDestaques.map((post) => <PostItem blog={post} />)}
+			</ul>
+		)}
+	</section>
 
 </BaseLayout>
 
+<style>
 
+.hero {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 48px 64px;
+	align-items: center;
+	padding: 96px 0 88px;
+}
+.hero-texto { flex: 1 1 560px; }
+.hero-card  { flex: 0 1 500px; min-width: 0; }
+.hero h1 {
+  line-height: 1.02;
+  margin: 32px 0 0;
+}
+.hero p {
+  margin: 32px 0 0;
+  max-width: 560px;
+  font-size: 20px;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+h1 { font-size: clamp(44px, 6vw, 84px); }
+
+.saudacao {
+	display: flex; align-items: center; gap: 12px;
+}
+
+.faixa {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stack {
+	display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  list-style: none;
+  margin: 0;
+  padding: 18px 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.secao { padding: 104px 0; }
+.secao + .secao { padding-top: 0; }
+
+</style>
 

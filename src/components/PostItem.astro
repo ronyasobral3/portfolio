@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/utils';
+
+interface Props {
+  blog: CollectionEntry<'blog'>;
+}
+const { blog } = Astro.props;
+---
+
+
+<li>
+  <a class="linha" href={`/blog/${blog.id}`}>
+    <span>
+        <span class="data mono muted">{formatDate(blog.data.pubDate)} ·</span> <span class="c-a2">{blog.data.tags.map((tag, i) => (
+        <>{i > 0 && ', '}<span >#{tag.toLowerCase()}</span></> ))}</span>
+    <span class="c-a1"> {blog.data.draft && <span class="rascunho">[rascunho]</span>}</span>    
+    </span>
+    <span class="principal">
+      <span class="titulo">{blog.data.title}</span>
+    </span>
+  </a>
+</li>
+
+<style>
+  .linha {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 16px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .linha:hover .titulo { text-decoration: underline; }
+
+  .data {
+  width: 48px;
+  font-size: 13px;
+}
+
+  .titulo {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+</style>

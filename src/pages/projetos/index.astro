@@ -9,12 +9,14 @@ const projetos = await getProjetos();
 
 <BaseLayout titulo="Projetos" descricao="">
 
-
-	<h1>Olá, Projeto</h1>
+	  <div class="container">
+		<h1>Olá, Projeto</h1>
 
 	<ul>
 		{projetos.map((projeto) => <ProjetoItem projeto={projeto}/> )}
 	</ul>
+	  </div>
+	
 
 </BaseLayout>
 

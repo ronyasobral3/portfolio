@@ -1,24 +1,31 @@
 ---
+import PostItem from "../../components/PostItem.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { formatDate, getPosts } from "../../lib/utils";
+import { getPosts } from "../../lib/utils";
 
 const posts = await getPosts();
 ---
 
 <BaseLayout titulo="Blog" descricao="">
 
+	<div class="container">
 
-	<h1>Blog</h1>
+		<span class="comment">// blog · {posts.length} posts</span>
+		<h1>
+			Anotações sobre o que aprendo construindo <span class="c-a1">software.</span>
+		</h1>
+		<ul>
+		{posts.map((post) => (
+			<PostItem blog={post}></PostItem>
+		))}
+		</ul>
 
-	<ul>
-	{posts.map((post) => (
-		<li>
-		<a href={`/blog/${post.id}`}>{post.data.title}</a>
-		<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-		<p>{post.data.description}</p>
-		</li>
-	))}
-	</ul>
+	</div>
 
 </BaseLayout>
 
+<style>
+	.container {
+  padding-top: 56px
+}
+</style>

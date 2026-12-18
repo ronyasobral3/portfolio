@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
+import '../styles/util.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import type { Cor } from '../lib/tipos';
 
 interface Props {
   titulo: string;
@@ -10,7 +12,7 @@ interface Props {
 
 const { titulo, descricao } = Astro.props;
 
-const links: {nome: string, url: string, cor: 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6'}[]= [
+const links: {nome: string, url: string, cor: Cor}[]= [
     {nome: "Início",    url: "/",         cor: "a5"}, 
     {nome: "Projetos",  url: "/projetos", cor: "a3"},
     {nome: "Blog",      url: "/blog",     cor: "a2"}
@@ -47,9 +49,20 @@ const links: {nome: string, url: string, cor: 'a1' | 'a2' | 'a3' | 'a4' | 'a5' |
   </head>
   <body>
     <Header links={links} />
-    <main class="container">
+    <main>
       <slot />
     </main>
     <Footer/>
   </body>
 </html>
+
+<style>
+  body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1; 
+}
+</style>
