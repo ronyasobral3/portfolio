@@ -9,10 +9,15 @@ const projetos = await getProjetos();
 
 <BaseLayout titulo="Projetos" descricao="">
 
-	  <div class="container">
-		<h1>Olá, Projeto</h1>
-
-	<ul>
+	<div class="container">
+		<span class="comment">// blog · {projetos.length} posts</span>
+		<h1>
+			O que eu já  <span class="c-a1">construí.</span>
+		</h1>
+		<p class="muted lead">
+      Cada projeto tem um estudo de caso com o problema, as decisões técnicas e o resultado.
+    </p>
+	<ul class="list-none">
 		{projetos.map((projeto) => <ProjetoItem projeto={projeto}/> )}
 	</ul>
 	  </div>
@@ -20,3 +25,8 @@ const projetos = await getProjetos();
 
 </BaseLayout>
 
+<style>
+	.container {
+  padding-top: 56px
+}
+</style>

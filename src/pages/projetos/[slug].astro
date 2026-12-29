@@ -18,20 +18,39 @@ const { Content } = await render(projeto);
 ---
 
 <BaseLayout titulo={projeto.data.title} descricao={projeto.data.description}>
-  <a href="/projetos">Voltar para os projetos</a>
-  
-  <h1 class="titulo-pagina">{projeto.data.title}</h1>
-  <ul>
-    {projeto.data.stack.map((tech) => <li>{tech}</li>)}
-  </ul>
+  <div class="container">
 
+    <div><a class="mono c-a2 link" href="/projetos">projetos</a><span class="comment"> / {projeto.id}</span></div>
+  
+    <h1 class="titulo-pagina">{projeto.data.title}</h1>
+
+    <ul class="tech">
+      {projeto.data.stack.map((tech) => 
+        <li class="c-a5">#{tech}</li>
+      )}
+    </ul>
 
   {projeto.data.repo && (
-    <a href={projeto.data.repo}>Ver repositório</a>
+    <a class="link" href={projeto.data.repo}>Ver repositório</a>
   )}
 
   <article class="prose">
     <Content />
   </article>
 
+  </div>
+
 </BaseLayout>
+
+<style>
+  .container {
+  padding-top: 56px
+}
+
+.tech {
+    display: flex; 
+  list-style: none; 
+  gap: 6px; 
+  padding-left: 0;
+}
+</style>

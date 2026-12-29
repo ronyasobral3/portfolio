@@ -14,7 +14,8 @@ const posts = await getPosts();
 		<h1>
 			Anotações sobre o que aprendo construindo <span class="c-a1">software.</span>
 		</h1>
-		<ul>
+		<p class="muted lead">Decisões técnicas, problemas que resolvi e o que aprendi no caminho.</p>
+		<ul class="list-none">
 		{posts.map((post) => (
 			<PostItem blog={post}></PostItem>
 		))}

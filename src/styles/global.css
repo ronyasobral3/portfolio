@@ -4,6 +4,11 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
+html {
+  overflow-y: scroll;
+  scrollbar-color: var(--line) var(--surface);
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -29,6 +34,10 @@ h1, h2, h3 {
 
 a {
   color: var(--a1);
+}
+
+a:hover {
+  color: var(--fg);
 }
 
 :root,
@@ -207,4 +216,16 @@ a {
   font-size: clamp(40px, 5.6vw, 76px);
   line-height: 1.04;
   margin: 18px 0 0;
+}
+
+.d-grid {
+  display: grid;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.list-none {
+	list-style-type: none;
 }
