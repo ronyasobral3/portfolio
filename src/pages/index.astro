@@ -102,7 +102,7 @@ const postDestaques = posts.slice(0, 3);
 	flex-wrap: wrap;
 	gap: 48px 64px;
 	align-items: center;
-	padding: 96px 0 88px;
+	padding: 96px 88px;
 }
 .hero-texto { flex: 1 1 560px; }
 .hero-card  { flex: 0 1 500px; min-width: 0; }
@@ -128,6 +128,11 @@ h1 { font-size: clamp(44px, 6vw, 84px); }
 	display: flex; align-items: center; gap: 12px;
 }
 
+.saudacao div {
+	display: flex;
+  	flex-direction: column;
+}
+
 .faixa {
   background: var(--surface);
   border-top: 1px solid var(--line);
@@ -145,7 +150,7 @@ h1 { font-size: clamp(44px, 6vw, 84px); }
   font-size: 14px;
 }
 
-.secao { padding: 104px 0; }
+.secao { padding-block: 104px; }
 .secao + .secao { padding-top: 0; }
 
 </style>
