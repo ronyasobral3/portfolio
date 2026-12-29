@@ -36,6 +36,10 @@ a {
   color: var(--a1);
 }
 
+a:hover {
+  color: var(--fg);
+}
+
 :root,
 [data-theme="dracula"] { 
     color-scheme: dark;
@@ -216,4 +220,12 @@ a {
 
 .d-grid {
   display: grid;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.list-none {
+	list-style-type: none;
 }
