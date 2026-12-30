@@ -6,6 +6,7 @@ repo: "https://github.com/ronyasobral3"
 featured: true
 order: 1
 year: 2026
+draft: true
 ---
 
 ## Uma seção

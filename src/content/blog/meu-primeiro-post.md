@@ -3,6 +3,7 @@ title: "Meu primeiro post"
 description: " Um resumo de uma linha."
 pubDate: 2026-12-10
 tags: ["astro", "aprendizado"]
+draft: true
 ---
 
 Este é um post de teste com **todos** os elementos que o blog suporta.
