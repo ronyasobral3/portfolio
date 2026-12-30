@@ -15,18 +15,28 @@ const projetos = await getProjetos();
 			O que eu já  <span class="c-a1">construí.</span>
 		</h1>
 		<p class="muted lead">
-      Cada projeto tem um estudo de caso com o problema, as decisões técnicas e o resultado.
-    </p>
-	<ul class="list-none">
-		{projetos.map((projeto) => <ProjetoItem projeto={projeto}/> )}
-	</ul>
-	  </div>
+      		Cada projeto tem um estudo de caso com o problema, as decisões técnicas e o resultado.
+    	</p>
+		<ul class="list-none">
+			{projetos.map((projeto) => <ProjetoItem projeto={projeto}/> )}
+		</ul>
+		{projetos.length <= 0 ? (
+			<h2 class="notFound">Não há projetos listados...</h2>
+		) : ""}
+	</div>
 	
 
 </BaseLayout>
 
 <style>
-	.container {
+.container {
   padding-top: 56px
+}
+
+.notFound {
+	display: flex;
+	justify-content: center;
+	padding-block: 100px;
+	border: 1px dashed var(--a1);
 }
 </style>

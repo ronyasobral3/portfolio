@@ -20,13 +20,22 @@ const posts = await getPosts();
 			<PostItem blog={post}></PostItem>
 		))}
 		</ul>
-
+		{posts.length <= 0 ? (
+			<h2 class="notFound">Não há publicações listados...</h2>
+		) : ""}
 	</div>
 
 </BaseLayout>
 
 <style>
-	.container {
+.container {
   padding-top: 56px
+}
+
+.notFound {
+	display: flex;
+	justify-content: center;
+	padding-block: 100px;
+	border: 1px dashed var(--a1);
 }
 </style>
