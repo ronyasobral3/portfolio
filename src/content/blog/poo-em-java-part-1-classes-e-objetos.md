@@ -1,9 +1,9 @@
 ---
 title: "POO em Java (Parte 1/7): Classes e Objetos"
-description: "Entendendo Classe e Objetos de maneira simples."
+description: "Entendendo classes e objetos de maneira simples.."
 pubDate: 2026-12-30
 tags: ["aprendizado"]
-draft: true
+draft: false
 ---
 
 Classes são como o molde de um objeto. Você pode ter o molde de um carro com seus atributos (características), como `cor`, `ano` e `modelo`, e seus **métodos** (ações), como `ligar`, `acelerar` e `frear`.
@@ -17,7 +17,7 @@ public class Carro {
     public String cor;
     public int ano;
     public String modelo;
-    
+
     public void ligar() {
         System.out.println("Ligado!");
     }
