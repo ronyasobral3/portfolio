@@ -1,7 +1,7 @@
 ---
 title: "POO em Java (Parte 1/7): Classes e Objetos"
-description: "Entendendo classes e objetos de maneira simples.."
-pubDate: 2026-12-30
+description: "Entendendo classes e objetos de maneira simples."
+pubDate: 2026-12-30 15:30
 tags: ["aprendizado"]
 draft: false
 ---
