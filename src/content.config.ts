@@ -25,6 +25,7 @@ const projetos = defineCollection({
     featured: z.boolean().default(false),
     order: z.number(),
     year: z.number().optional(),
+    draft: z.boolean().default(false),
   }),
 });
 
